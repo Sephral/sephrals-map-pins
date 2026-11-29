@@ -238,7 +238,7 @@ The key that opens the pin list has no default. Choose one in Foundry's key sett
 
 ## Self test
 
-The settings button *Run self test* (GM) checks after a Foundry update that everything the module relies on is there: the note and its pieces, the window classes, the socket, the templates and the texts. It also tests the safe preview text with a secret section and a script, and the logic of discovered pins, routes and the map key, the party's place with the chain of maps above it, areas and their drawing class and, with a scene open, the fog of war functions that discovery reads, the layer routes are drawn on and the size of the scene the quick look reads. The module was verified with Foundry 14.370. When Foundry is newer, the GM gets a hint once.
+The settings button *Run self test* (GM) checks after a Foundry update that everything the module relies on is there: the note and its pieces, the window classes, the socket, the templates and the texts. It also tests the safe preview text with a secret section and a script, and the logic of discovered pins, routes and the map key, the party's place with the chain of maps above it, areas and their drawing class and, with a scene open, the fog of war functions that discovery reads, the layer routes are drawn on and the size of the scene the quick look reads. The module was verified with Foundry 14.371. When Foundry is newer, the GM gets a hint once.
 
 ## Debug file
 
