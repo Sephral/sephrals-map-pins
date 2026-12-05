@@ -5,6 +5,7 @@
 
 import {MODULE_ID, TEMPLATES, addSettingsGear, setting, t} from "./config.mjs";
 import {cleanCategories} from "./pin-logic.mjs";
+import {tipUsed} from "./tips.mjs";
 import {countFeature} from "./usage.mjs";
 
 const {ApplicationV2, HandlebarsApplicationMixin} = foundry.applications.api;
@@ -133,7 +134,10 @@ export class CategoriesApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const before = cleanCategories(setting("categories")).length;
     const list = cleanCategories(this.#rows);
     await game.settings.set(MODULE_ID, "categories", list);
-    if ( list.length > before ) countFeature(MODULE_ID, "categoryCreated", list.length - before);
+    if ( list.length > before ) {
+      countFeature(MODULE_ID, "categoryCreated", list.length - before);
+      tipUsed(MODULE_ID, "categoryCreated");
+    }
     this.#rows = null;
     ui.notifications.info(t("SMP.Categories.saved"));
     this.close();

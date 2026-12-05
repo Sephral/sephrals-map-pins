@@ -12,6 +12,7 @@ import {LEVELS, cleanRecord, cleanRumorMode, entryOwnershipAfter, markRecord, ne
   summarize, trimStore, unannounced, unseen} from "./rumor-logic.mjs";
 import {describePin, refreshPin} from "./note-style.mjs";
 import {pinVisible} from "./visibility.mjs";
+import {tipUsed} from "./tips.mjs";
 import {countFeature} from "./usage.mjs";
 
 /* -------------------------------------------- */
@@ -410,6 +411,7 @@ export async function startRumors(doc, {confirm = true} = {}) {
   if ( open ) await writeOwnership(entry, entry.ownership, open);
   await doc.update({flags: {[MODULE_ID]: {rumors: mode}}});
   countFeature(MODULE_ID, "rumorStarted");
+  tipUsed(MODULE_ID, "rumorStarted");
   return true;
 }
 

@@ -1,5 +1,13 @@
 {
   "SMP": {
+    "Tips": {
+      "numbers": "Number all pins of a scene in one go: the numbers button in the pin list orders them by rows, columns or name.",
+      "categories": "Give pins a category with a color and a symbol, then hide whole categories on the map and in the list.",
+      "playerPins": "Players can set their own pins when the GM allows it: with the tool \"Set a pin\" or \"New pin\" in the list.",
+      "route": "Plan a journey: the route button in the pin list picks pins in order and shows distance and travel time.",
+      "area": "Draw an area on the map, such as a realm or a danger zone, with a label. It can stay hidden until the party finds it.",
+      "rumor": "Tell the journal of a pin bit by bit: right click the pin and choose \"Tell the journal bit by bit…\"."
+    },
     "LANGUAGE": {
       "default": "Like Foundry",
       "de": "Deutsch",
@@ -537,6 +545,7 @@
         "config": "Pin and area settings"
       },
       "Label": {
+        "tips": "Tips (Did you know?)",
         "list": "Pin list (GM)",
         "listPlayer": "Pin list (player)",
         "listEmpty": "Pin list (no pins)",

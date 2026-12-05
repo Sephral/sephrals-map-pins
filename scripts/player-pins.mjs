@@ -9,6 +9,7 @@
 import {MODULE_ID, PLAYER_ICON, SOCKET, esc, flagsOf, isV14, setting, t} from "./config.mjs";
 import {cleanPlayerPin, htmlToText, mayEditPin, textToHtml} from "./pin-logic.mjs";
 import {privatePins, savePrivatePin} from "./state.mjs";
+import {tipUsed} from "./tips.mjs";
 import {countFeature} from "./usage.mjs";
 
 const {DialogV2} = foundry.applications.api;
@@ -109,6 +110,7 @@ export async function startPlayerPin() {
   const data = await askDetails({title: t("SMP.Player.newTitle"), ok: t("SMP.Player.send")});
   if ( !data ) return;
   countFeature(MODULE_ID, "playerPinRequested");
+  tipUsed(MODULE_ID, "playerPinRequested");
   const result = await request("create", {
     sceneId: canvas.scene.id,
     level: isV14() ? (canvas.level?.id ?? null) : null,
@@ -407,6 +409,7 @@ async function createPin(message, sender, scene, mode) {
   }
   const [note] = await scene.createEmbeddedDocuments("Note", [data]);
   countFeature(MODULE_ID, "playerPinCreated");
+  tipUsed(MODULE_ID, "playerPinRequested");
   reply(message, sender, {ok: true, noteId: note.id});
 }
 

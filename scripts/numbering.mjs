@@ -5,6 +5,7 @@
 
 import {MODULE_ID, esc, flagsOf, setting, t} from "./config.mjs";
 import {assignNumbers, cleanNumber, nextNumber, numberFromName, orderPins} from "./pin-logic.mjs";
+import {tipUsed} from "./tips.mjs";
 import {countFeature} from "./usage.mjs";
 
 const {DialogV2} = foundry.applications.api;
@@ -52,6 +53,7 @@ export async function numberPins(scene = canvas.scene, {order = "reading", prefi
   }
   if ( data.length ) await scene.updateEmbeddedDocuments("Note", data);
   countFeature(MODULE_ID, "pinsNumbered");
+  tipUsed(MODULE_ID, "pinsNumbered");
   return {changed: data.length, total: notes.length};
 }
 

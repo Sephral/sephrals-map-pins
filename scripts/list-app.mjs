@@ -20,6 +20,7 @@ import {openCategories} from "./categories-app.mjs";
 import {numberDialog} from "./numbering.mjs";
 import {areaRows, askRevealArea, focusArea, newArea, openAreaJournal} from "./areas.mjs";
 import {whereAreWe} from "./party.mjs";
+import {renderTip} from "./tips.mjs";
 import {countFeature, markUsed} from "./usage.mjs";
 
 const {ApplicationV2, HandlebarsApplicationMixin} = foundry.applications.api;
@@ -197,6 +198,7 @@ export class PinListApp extends HandlebarsApplicationMixin(ApplicationV2) {
   _onRender(context, options) {
     super._onRender(context, options);
     this.element.dataset.smpTheme = setting("theme");
+    renderTip(this.element.querySelector(".window-content"), MODULE_ID, {app: this});
     const input = this.element.querySelector("input[name=search]");
     input?.addEventListener("input", () => {
       this.#search = input.value;

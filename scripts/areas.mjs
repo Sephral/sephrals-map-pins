@@ -19,6 +19,7 @@ import {request} from "./player-pins.mjs";
 import {hidePreview, cardKey, previewFromParts, showCardAt} from "./preview.mjs";
 import {categoryById, categoryList, localFound} from "./state.mjs";
 import {categoryOff} from "./visibility.mjs";
+import {tipUsed} from "./tips.mjs";
 import {countFeature} from "./usage.mjs";
 
 /** The area a GM is drawing now: {flags, name, shape, until}. The next drawing this GM creates becomes the area. */
@@ -728,7 +729,10 @@ export function onPreCreateDrawing(doc, data, options, userId) {
  * @param {string} userId
  */
 export function onCreateArea(doc, options, userId) {
-  if ( (userId === game.user.id) && isArea(flagsOf(doc)) ) countFeature(MODULE_ID, "areaCreated");
+  if ( (userId === game.user.id) && isArea(flagsOf(doc)) ) {
+    countFeature(MODULE_ID, "areaCreated");
+    tipUsed(MODULE_ID, "areaCreated");
+  }
 }
 
 /**

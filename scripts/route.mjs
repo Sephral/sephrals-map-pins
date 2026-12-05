@@ -11,6 +11,7 @@ import {cleanStops, dashSegments, routeStats, roundDistance, splitTime, visibleP
 import {keyPins} from "./key-logic.mjs";
 import {describePin} from "./note-style.mjs";
 import {focusPin} from "./list-app.mjs";
+import {tipUsed} from "./tips.mjs";
 import {countFeature, markUsed} from "./usage.mjs";
 
 const {ApplicationV2, HandlebarsApplicationMixin} = foundry.applications.api;
@@ -196,6 +197,7 @@ export async function addStop(noteId) {
   if ( stops.at(-1) === noteId ) return false;
   await saveStops([...stops, noteId]);
   countFeature(MODULE_ID, "routeBuilt");
+  tipUsed(MODULE_ID, "routeBuilt");
   return true;
 }
 

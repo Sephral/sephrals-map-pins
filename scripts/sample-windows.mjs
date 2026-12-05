@@ -3,6 +3,7 @@
 // writes: the windows read plain objects in memory (sample-data.mjs), no note, journal, drawing or setting is made or
 // changed, the canvas stays as it is, and every button that would change something only says that it does nothing.
 import {MODULE_ID, TEMPLATES, esc, t} from "./config.mjs";
+import {tipListHtml} from "./tips.mjs";
 import {PinListApp} from "./list-app.mjs";
 import {CategoriesApp} from "./categories-app.mjs";
 import {RouteApp} from "./route.mjs";
@@ -258,6 +259,9 @@ export function sampleWindows() {
   windowEntry("where-gm", "where", () => new SampleWhere("gm"));
   windowEntry("where-player", "wherePlayer", () => new SampleWhere("player"));
   windowEntry("where-empty", "whereEmpty", () => new SampleWhere("empty"));
+
+  add("windows", "tips", "tips", () => openSampleHtml({moduleId: MODULE_ID, id: "tips", title: label("tips"), width: 520,
+    body: () => tipListHtml(MODULE_ID)}));
 
   add("cards", "card-journal", "cardJournal", () => openCard("card-journal", label("cardJournal"), "journal"));
   add("cards", "card-rumor", "cardRumor", () => openCard("card-rumor", label("cardRumor"), "rumor"));

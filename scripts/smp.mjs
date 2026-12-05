@@ -34,6 +34,7 @@ import {noticeNewVersions, runSelfTest} from "./selftest.mjs";
 import {changeLanguage, registerSettings} from "./settings.mjs";
 import {categoryList, invalidate} from "./state.mjs";
 import {sampleWindows} from "./sample-windows.mjs";
+import {registerTips} from "./tips.mjs";
 import {registerUsage} from "./usage.mjs";
 
 /** The tools in the notes controls. */
@@ -57,6 +58,15 @@ function restyle() {
 
 Hooks.once("init", () => {
   registerHubModule({moduleId: MODULE_ID, tested: TESTED_VERSIONS});
+  registerTips(MODULE_ID, [
+    {key: "pinsNumbered", text: "SMP.Tips.numbers", player: false, highlight: "[data-action='numbers']"},
+    {key: "categoryCreated", text: "SMP.Tips.categories", player: false, highlight: "[data-action='categories']"},
+    {key: "playerPinRequested", text: "SMP.Tips.playerPins", available: () => game.user.isGM || playerPinsAvailable(),
+      highlight: "[data-action='newPin']"},
+    {key: "routeBuilt", text: "SMP.Tips.route", available: () => canBuildRoute(), highlight: "[data-action='route']"},
+    {key: "areaCreated", text: "SMP.Tips.area", player: false, highlight: "[data-action='newArea']"},
+    {key: "rumorStarted", text: "SMP.Tips.rumor", player: false}
+  ]);
   registerSettings({
     language: value => changeLanguage(value, redraw),
     redraw: () => {

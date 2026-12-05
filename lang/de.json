@@ -1,5 +1,13 @@
 {
   "SMP": {
+    "Tips": {
+      "numbers": "Nummeriere alle Pins einer Szene auf einmal: Der Nummern-Knopf in der Pin-Liste ordnet nach Zeilen, Spalten oder Name.",
+      "categories": "Gib Pins eine Kategorie mit Farbe und Symbol und blende ganze Kategorien auf der Karte und in der Liste aus.",
+      "playerPins": "Spieler können eigene Pins setzen, wenn die SL es erlaubt: mit dem Werkzeug „Pin setzen“ oder „Neuer Pin“ in der Liste.",
+      "route": "Plane eine Reise: Der Route-Knopf in der Pin-Liste wählt Pins der Reihe nach und zeigt Strecke und Reisezeit.",
+      "area": "Zeichne ein Gebiet auf die Karte, etwa ein Reich oder eine Gefahrenzone, mit Beschriftung. Es kann verborgen bleiben, bis es entdeckt wird.",
+      "rumor": "Erzähle das Journal eines Pins nach und nach: Rechtsklick auf den Pin und „Journal nach und nach erzählen…“ wählen."
+    },
     "LANGUAGE": {
       "default": "Wie Foundry",
       "de": "Deutsch",
@@ -537,6 +545,7 @@
         "config": "Einstellungen von Pin und Gebiet"
       },
       "Label": {
+        "tips": "Tipps (Wusstest du?)",
         "list": "Pinliste (SL)",
         "listPlayer": "Pinliste (Spieler)",
         "listEmpty": "Pinliste (keine Pins)",

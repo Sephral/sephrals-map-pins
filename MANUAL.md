@@ -226,6 +226,7 @@ The first button, *Sephral’s Modules*, and the module settings:
 | Hours of travel per day | How many hours a day of travel has. |
 | Show where the party is | The marker on the maps above, the control *Where are we?* and the party's place. |
 | Keep a trail of visited places | The active GM notes the places with the world time. |
+| Show tips (Did you know?) | Shows the tip line in the pin list. This device only. |
 | Players can build routes | Every player builds a route of their own. |
 | Players may set pins only they see | Allows private pins. |
 | Most pins per player and scene | A limit for the pins one player sets. |
@@ -235,6 +236,10 @@ The first button, *Sephral’s Modules*, and the module settings:
 ## Keys
 
 The key that opens the pin list has no default. Choose one in Foundry's key settings under Map Pins.
+
+## Tips
+
+The pin list shows a quiet line *Did you know?* with a tip about a feature that this browser has not used yet in this world. *Show me* points at the control, *Next tip* moves on, *Hide this tip* drops it for good and *No tips* switches the tips off. The setting *Show tips (Did you know?)* in the module settings (this device only) brings them back. What was used or hidden is kept in the browser only, nothing is sent.
 
 ## Self test
 
