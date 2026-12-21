@@ -141,7 +141,7 @@ Click the button again after the map changed. Only the generated part of each pa
 
 ## Categories
 
-The GM edits the categories in the pin list or in the module settings: a name, a color and a symbol (any image, or one of Foundry's note icons from the list). *Add examples* gives quest, shop and danger. A pin in a category shows a ring in its color. When the pin has no image of its own, it shows the symbol of the category too. A pin with its own image keeps it.
+The GM edits the categories in the pin list or in the module settings: a name, a color and a symbol (any image, or one of Foundry's note icons from the list). *Add examples* gives quest, shop and danger. A pin in a category shows a ring in its color. When the pin has no image of its own, it shows the symbol of the category too. A pin with its own image keeps it. A pin whose image already has a frame can do without the ring: a module or macro that writes the pin sets the flag `ring` to `"none"` (`flags.sephrals-map-pins.ring`). The pin keeps its category for the list, the filter and the badge.
 
 ## The preview card
 

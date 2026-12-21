@@ -102,7 +102,8 @@ export function applyStyle(note) {
 
   // Category ring and number badge
   const size = note.document.iconSize;
-  drawRing(note, st, d.category?.color ?? null, size);
+  // A pin with its own framed symbol can do without the ring (flag ring: "none")
+  drawRing(note, st, (d.flags.ring === "none") ? null : (d.category?.color ?? null), size);
   drawBadge(note, st, d.number, d.category?.color ?? null, size);
   drawMarks(note, st, d.quest, d.hiddenMark, size);
 
@@ -315,8 +316,9 @@ function applyZoomState(note, st, zoom) {
   const scale = st.constant ? constantScale(zoom, st.percent) : 1;
   if ( note.scale.x !== scale ) note.scale.set(scale);
   const hide = hiddenByZoom(zoom, st.minZoom);
-  if ( hide !== st.zoomHidden ) {
-    st.zoomHidden = hide;
+  st.zoomHidden = hide;
+  // Compared with the note itself: Foundry puts back the renderable state of before when it draws a note again
+  if ( note.renderable === hide ) {
     note.renderable = !hide;
     note.interactiveChildren = !hide;
   }
