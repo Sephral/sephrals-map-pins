@@ -146,6 +146,14 @@ export class LayersApp extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   /** @override */
+  _onFirstRender(context, options) {
+    super._onFirstRender(context, options);
+    // beside the scene navigation, so the window covers neither the tools nor the scenes
+    const column = document.getElementById("ui-left-column-2")?.getBoundingClientRect();
+    if ( column?.width ) this.setPosition({left: Math.round(column.right) + 8, top: Math.round(column.top)});
+  }
+
+  /** @override */
   _onRender(context, options) {
     super._onRender(context, options);
     this.element.dataset.smpTheme = setting("theme");
