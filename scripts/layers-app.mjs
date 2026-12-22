@@ -17,6 +17,30 @@ const {ApplicationV2, HandlebarsApplicationMixin} = foundry.applications.api;
 /** The id of the window. */
 const APP_ID = "smp-layers";
 
+/** The id of the button on the map that opens the window. */
+const BUTTON_ID = "smp-layers-open";
+
+/**
+ * A scene that names its layers keeps a button on the screen while the window is closed. It sits above the scene
+ * navigation, which moves down for it, so it never lies over another element.
+ * @param {boolean} [windowOpen]   Is the window shown right now?
+ */
+function syncLayerButton(windowOpen = isShown(foundry.applications.instances.get(APP_ID))) {
+  const column = document.getElementById("ui-left-column-2");
+  const wanted = !!column && !windowOpen && !!canvas?.ready && !!canvas.scene && sceneLayerState(canvas.scene).named;
+  let button = document.getElementById(BUTTON_ID);
+  if ( !wanted ) return button?.remove();
+  if ( !button ) {
+    button = document.createElement("button");
+    button.type = "button";
+    button.id = BUTTON_ID;
+    button.addEventListener("click", () => openLayers());
+    column.prepend(button);
+  }
+  button.innerHTML = `<i class="fa-solid fa-layer-group" inert></i><span></span>`;
+  button.querySelector("span").textContent = t("SMP.Layers.title");
+}
+
 /**
  * The layers of the viewed scene as this user sees them.
  * @returns {{named: boolean, layers: object[], off: Set<string>, counts: Map<string, number>}}
@@ -125,11 +149,13 @@ export class LayersApp extends HandlebarsApplicationMixin(ApplicationV2) {
   _onRender(context, options) {
     super._onRender(context, options);
     this.element.dataset.smpTheme = setting("theme");
+    syncLayerButton(true);
   }
 
   /** @override */
   _onClose(options) {
     super._onClose(options);
+    syncLayerButton(false);
     const scene = canvas?.scene;
     // closed by hand on a scene that opens its layers by itself: stay closed there
     if ( scene?.getFlag(MODULE_ID, "layersOpen") && !options?.sceneChange ) {
@@ -220,6 +246,8 @@ export function sceneLayers() {
     else app.render();
     autoOpened = false;
   } else autoOpened = false;
+  // a window that is about to open takes the button away when it renders
+  syncLayerButton(wanted || isShown(foundry.applications.instances.get(APP_ID)));
 }
 
 /**

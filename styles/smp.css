@@ -1304,3 +1304,17 @@
   padding: 8px 10px 10px;
   border-top: 1px solid var(--smp-line);
 }
+
+/* the button that brings the layers window back, above the scene navigation */
+#smp-layers-open {
+  align-self: flex-start;
+  flex: 0 0 auto;
+  width: auto;
+  min-height: 44px;
+  margin-bottom: 8px;
+  padding: 0 16px;
+  gap: 10px;
+  white-space: nowrap;
+  font-size: var(--font-size-16);
+  pointer-events: all;
+}

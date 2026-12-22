@@ -145,7 +145,7 @@ The GM edits the categories in the pin list or in the module settings: a name, a
 
 ## Map layers
 
-The button *Map layers* in the notes controls opens a small window with the layers of the viewed scene: each layer is a group of pins and areas that each user shows or hides with one click (the eye), *Only this layer* (the crosshair) hides all others, *All* and *None* do what they say. The choice is kept per user and scene on this device. The GM's *Show to all* gives every player the GM's choice on that scene.
+The button *Map layers* in the notes controls opens a small window with the layers of the viewed scene: each layer is a group of pins and areas that each user shows or hides with one click (the eye), *Only this layer* (the crosshair) hides all others, *All* and *None* do what they say. The choice is kept per user and scene on this device. The GM's *Show to all* gives every player the GM's choice on that scene. A scene that names its own layers also shows a large button *Map layers* above the scene navigation while the window is closed.
 
 A scene without its own layers has one layer per category used on it, and the layers window switches those categories (the same switch as the chips in the pin list). A module or macro can give a scene its own layers in the scene flag `layers` (`flags.sephrals-map-pins.layers`):
 
