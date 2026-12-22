@@ -154,7 +154,8 @@
       "route": "Route",
       "key": "Kartenschlüssel",
       "where": "Wo sind wir?",
-      "area": "Neues Gebiet"
+      "area": "Neues Gebiet",
+      "layers": "Kartenebenen"
     },
     "List": {
       "title": "Pin-Liste",
@@ -183,6 +184,21 @@
       "rumorNext": "Nächsten Teil erzählen",
       "rumorParts": "Teile und Spieler",
       "rumorTold": "Teile, die allen erzählt sind"
+    },
+    "Layers": {
+      "title": "Kartenebenen",
+      "empty": "Diese Szene hat keine Pins mit Kategorie.",
+      "all": "Alle",
+      "none": "Keine",
+      "reset": "Standard",
+      "resetHint": "Ebenen wie beim ersten Öffnen",
+      "share": "Allen zeigen",
+      "shareHint": "Alle Spieler sehen diese Ebenen",
+      "solo": "Nur diese Ebene",
+      "gm": "Nur für die Spielleitung",
+      "show": "Einblenden",
+      "hide": "Ausblenden",
+      "shared": "Die Spieler sehen jetzt deine Ebenen."
     },
     "Preview": {
       "scene": "Szene",

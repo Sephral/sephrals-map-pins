@@ -6,7 +6,8 @@
 import {flagsOf, isV14} from "./config.mjs";
 import {undiscoveredFor} from "./discover-logic.mjs";
 import {hiddenPrivatePin} from "./pin-logic.mjs";
-import {hiddenCategories, localFound} from "./state.mjs";
+import {gmOnly} from "./layer-logic.mjs";
+import {hiddenCategories, layerOff, localFound, sceneLayerState} from "./state.mjs";
 
 /**
  * May this user see a pin? The rights of the map without the token vision that comes and goes: pins of other players,
@@ -20,6 +21,7 @@ export function pinVisible(doc) {
   if ( hiddenPrivatePin(flags, game.user.id, game.user.isGM) ) return false;
   if ( undiscoveredFor(flags, game.user.id, game.user.isGM) && !localFound.has(doc.id) ) return false;
   if ( game.user.isGM || flags.private ) return true;
+  if ( doc.parent && gmOnly(flags, sceneLayerState(doc.parent).layers) ) return false;
   const journal = doc.page ?? doc.entry;
   if ( journal ) return journal.testUserPermission(game.user, "LIMITED");
   // Without a journal Foundry 13 shows the pin to everybody, Foundry 14 only when a player wrote it
@@ -29,10 +31,11 @@ export function pinVisible(doc) {
 }
 
 /**
- * Has this user switched the category of a pin (or area) off for themselves?
+ * Has this user switched the category of a pin (or area) off for themselves, or all the layers it belongs to on the
+ * viewed scene?
  * @param {object} flags   The module's flags
  * @returns {boolean}
  */
 export function categoryOff(flags) {
-  return !!flags?.category && hiddenCategories().has(flags.category);
+  return (!!flags?.category && hiddenCategories().has(flags.category)) || layerOff(flags);
 }

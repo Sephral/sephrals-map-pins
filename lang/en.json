@@ -154,7 +154,8 @@
       "route": "Route",
       "key": "Map key",
       "where": "Where are we?",
-      "area": "New area"
+      "area": "New area",
+      "layers": "Map layers"
     },
     "List": {
       "title": "Pin list",
@@ -183,6 +184,21 @@
       "rumorNext": "Tell next part",
       "rumorParts": "Parts and players",
       "rumorTold": "Parts told to everyone"
+    },
+    "Layers": {
+      "title": "Map layers",
+      "empty": "This scene has no pins with a category.",
+      "all": "All",
+      "none": "None",
+      "reset": "Default",
+      "resetHint": "Layers as when first opened",
+      "share": "Show to all",
+      "shareHint": "All players see these layers",
+      "solo": "Only this layer",
+      "gm": "GM only",
+      "show": "Show",
+      "hide": "Hide",
+      "shared": "The players now see your layers."
     },
     "Preview": {
       "scene": "Scene",

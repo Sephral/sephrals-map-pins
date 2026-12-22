@@ -19,6 +19,7 @@ import {applyAreaState, areasOf, checkAreaDiscovery, describeArea, askRevealArea
 import {clearParty, markNote, partyScene, partyState, refreshParty, setParty, startParty, trailList, updateParty,
   whereAreWe} from "./party.mjs";
 import {openWhere, refreshWhere} from "./where-app.mjs";
+import {openLayers, refreshLayers, registerLayerSocket, sceneLayers} from "./layers-app.mjs";
 import {bindMenu} from "./pin-menu.mjs";
 import {addStop, bindRoutePick, canBuildRoute, clearRoute, currentRoutes, drawRoute, openRoute, refreshRoute,
   routeAvailable} from "./route.mjs";
@@ -32,13 +33,14 @@ import {askParts, checkRumors, onJournalOpened, partsOf, revealNext, revealParts
   startRumors, stopRumors} from "./rumors.mjs";
 import {noticeNewVersions, runSelfTest} from "./selftest.mjs";
 import {changeLanguage, registerSettings} from "./settings.mjs";
-import {categoryList, invalidate} from "./state.mjs";
+import {categoryList, invalidate, sceneLayerState} from "./state.mjs";
 import {sampleWindows} from "./sample-windows.mjs";
 import {registerTips} from "./tips.mjs";
 import {registerUsage} from "./usage.mjs";
 
 /** The tools in the notes controls. */
-const TOOLS = {list: "smpList", pin: "smpPin", route: "smpRoute", key: "smpKey", where: "smpWhere", area: "smpArea"};
+const TOOLS = {list: "smpList", layers: "smpLayers", pin: "smpPin", route: "smpRoute", key: "smpKey", where: "smpWhere",
+  area: "smpArea"};
 
 /** Redraw what the module shows after a language or look change. */
 function redraw() {
@@ -54,6 +56,7 @@ function restyle() {
   restyleAll();
   restyleAreas();
   refreshList();
+  refreshLayers();
 }
 
 Hooks.once("init", () => {
@@ -75,6 +78,7 @@ Hooks.once("init", () => {
     },
     restyle,
     categories: restyle,
+    layers: restyle,
     categoryColors: () => syncAreaColors().catch(err => console.warn(`${MODULE_ID} | Could not update area colors`, err)),
     party: () => {
       refreshParty();
@@ -130,6 +134,7 @@ Hooks.once("init", () => {
     drawRoute();
     refreshParty();
     refreshList();
+    sceneLayers();
   });
   Hooks.on("canvasTearDown", () => {
     hidePreview();
@@ -141,7 +146,11 @@ Hooks.once("init", () => {
   });
   Hooks.on("sightRefresh", () => scheduleCheck());
   Hooks.on("updateScene", (scene, changes) => {
-    if ( (scene === canvas.scene) && changes?.flags && (MODULE_ID in changes.flags) ) refreshRoute();
+    if ( (scene === canvas.scene) && changes?.flags && (MODULE_ID in changes.flags) ) {
+      refreshRoute();
+      // the scene's layers may have changed
+      restyle();
+    }
   });
   Hooks.on("renderNoteConfig", onRenderNoteConfig);
   Hooks.on("renderDrawingConfig", onRenderDrawingConfig);
@@ -228,6 +237,16 @@ Hooks.once("init", () => {
     },
     /** The world's categories: [{id, name, icon, color}]. */
     categories: () => categoryList().map(c => ({...c})),
+    /** Open the layers window of the viewed scene (everyone). */
+    openLayers,
+    /**
+     * The layers of a scene for this user: [{id, name, on}] (scene flag "layers", else one per category in use).
+     * @param {Scene} [scene]
+     */
+    layers: scene => {
+      const state = sceneLayerState(scene ?? canvas?.scene ?? null);
+      return state.layers.filter(l => game.user.isGM || !l.gm).map(l => ({id: l.id, name: l.name, on: !state.off.has(l.id)}));
+    },
     /** Pan the map to a pin and ping it. */
     focus: noteOrId => focusPin(typeof noteOrId === "string" ? canvas.notes.get(noteOrId) : noteOrId),
     /**
@@ -325,6 +344,7 @@ Hooks.once("i18nInit", () => {
 Hooks.once("ready", async () => {
   await languageReady;
   registerSocket({discover: handleDiscover, previewPlayer: handlePreviewCount});
+  registerLayerSocket();
   bindPreviewKeys();
   applyNotesToggle(false);
   startParty();
@@ -374,7 +394,9 @@ function onGetSceneControlButtons(controls) {
   if ( !notes ) return;
   const tools = [
     {name: TOOLS.list, title: "SMP.Tool.list", icon: "fa-solid fa-list-ul", button: true, visible: true,
-      onChange: () => openList()}
+      onChange: () => openList()},
+    {name: TOOLS.layers, title: "SMP.Tool.layers", icon: "fa-solid fa-layer-group", button: true, visible: true,
+      onChange: () => openLayers()}
   ];
   if ( routeAvailable() || canBuildRoute() ) {
     tools.push({name: TOOLS.route, title: "SMP.Tool.route", icon: "fa-solid fa-route", button: true, visible: true,

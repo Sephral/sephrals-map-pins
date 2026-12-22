@@ -143,6 +143,23 @@ Click the button again after the map changed. Only the generated part of each pa
 
 The GM edits the categories in the pin list or in the module settings: a name, a color and a symbol (any image, or one of Foundry's note icons from the list). *Add examples* gives quest, shop and danger. A pin in a category shows a ring in its color. When the pin has no image of its own, it shows the symbol of the category too. A pin with its own image keeps it. A pin whose image already has a frame can do without the ring: a module or macro that writes the pin sets the flag `ring` to `"none"` (`flags.sephrals-map-pins.ring`). The pin keeps its category for the list, the filter and the badge.
 
+## Map layers
+
+The button *Map layers* in the notes controls opens a small window with the layers of the viewed scene: each layer is a group of pins and areas that each user shows or hides with one click (the eye), *Only this layer* (the crosshair) hides all others, *All* and *None* do what they say. The choice is kept per user and scene on this device. The GM's *Show to all* gives every player the GM's choice on that scene.
+
+A scene without its own layers has one layer per category used on it, and the layers window switches those categories (the same switch as the chips in the pin list). A module or macro can give a scene its own layers in the scene flag `layers` (`flags.sephrals-map-pins.layers`):
+
+```js
+await scene.setFlag("sephrals-map-pins", "layers", [
+  {id: "places", name: "Towns", categories: ["town", "village"]},
+  {id: "realms", name: "Realms", categories: [], on: false},
+  {id: "secrets", name: "Secrets", categories: ["secret"], gm: true}
+]);
+await scene.setFlag("sephrals-map-pins", "layersOpen", true);
+```
+
+A pin or area belongs to the layer named in its own flag `layer`, else to every layer that holds its category. It is hidden only when all its layers are off. `on: false` starts a layer hidden, `gm: true` keeps a layer and its pins away from players altogether (not on the map, not in the pin list). With `layersOpen` the window opens by itself on that scene until the user closes it there. `api.layers(scene)` returns the layers with their state for this user, `api.openLayers()` opens the window.
+
 ## The preview card
 
 When the pointer rests on a pin for a moment, a card shows the title, the first picture and the first lines of the journal. It follows Foundry's rights:

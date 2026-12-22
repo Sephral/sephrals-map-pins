@@ -1183,3 +1183,124 @@
     scroll-behavior: auto;
   }
 }
+
+/* -------------------------------------------- */
+/*  Layers                                      */
+/* -------------------------------------------- */
+
+.smp-layers .smp-layers-shell {
+  max-height: min(70vh, 620px);
+}
+
+.smp-layer-list {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 8px 8px 4px;
+  list-style: none;
+  overflow-y: auto;
+}
+
+.smp-layer {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 4px;
+}
+
+.smp-app .smp-layer .smp-layer-toggle {
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-start;
+  gap: 8px;
+  height: 34px;
+  padding: 0 10px 0 8px;
+  border-radius: var(--smp-radius);
+  background: var(--smp-card);
+  text-align: left;
+}
+
+.smp-layer-eye {
+  flex: none;
+  width: 16px;
+  color: var(--smp-accent);
+  text-align: center;
+}
+
+.smp-layer-swatch {
+  --smp-chip: var(--smp-accent);
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--smp-chip);
+  background: color-mix(in srgb, var(--smp-chip) 22%, transparent);
+}
+
+.smp-layer-swatch img {
+  width: 18px;
+  height: 18px;
+  border: 0;
+  object-fit: contain;
+}
+
+.smp-layer-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.smp-layer-gm {
+  flex: none;
+  color: var(--smp-muted);
+}
+
+.smp-layer .smp-count {
+  flex: none;
+  min-width: 22px;
+  color: var(--smp-muted);
+  font-size: 11px;
+  text-align: right;
+}
+
+.smp-app .smp-layer.is-off .smp-layer-toggle {
+  background: transparent;
+}
+
+.smp-layer.is-off .smp-layer-eye {
+  color: var(--smp-muted);
+}
+
+.smp-layer.is-off .smp-layer-swatch,
+.smp-layer.is-off .smp-layer-name {
+  opacity: 0.5;
+}
+
+.smp-app .smp-layer .smp-layer-solo {
+  flex: none;
+  width: 28px;
+  padding: 0;
+  border-color: transparent;
+  background: none;
+  color: var(--smp-muted);
+}
+
+.smp-app .smp-layer .smp-layer-solo:hover {
+  color: var(--smp-accent);
+  background: var(--smp-accent-soft);
+}
+
+.smp-layer-foot {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 10px 10px;
+  border-top: 1px solid var(--smp-line);
+}

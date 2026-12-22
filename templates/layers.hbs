@@ -1,0 +1,36 @@
+<div class="smp-shell smp-layers-shell">
+  {{#if empty}}
+  <p class="smp-empty"><i class="fa-solid fa-layer-group" inert></i> {{text.empty}}</p>
+  {{else}}
+  <ol class="smp-layer-list">
+    {{#each layers}}
+    <li class="smp-layer {{#if off}}is-off{{/if}}">
+      <button type="button" class="smp-layer-toggle" data-action="toggle" data-id="{{id}}"
+        aria-pressed="{{#if off}}false{{else}}true{{/if}}"
+        data-tooltip="{{#if off}}{{../text.show}}{{else}}{{../text.hide}}{{/if}}">
+        <i class="fa-solid {{#if off}}fa-eye-slash{{else}}fa-eye{{/if}} smp-layer-eye" inert></i>
+        <span class="smp-layer-swatch" style="--smp-chip: {{color}}">{{#if icon}}<img src="{{icon}}" alt=""
+          draggable="false">{{/if}}</span>
+        <span class="smp-layer-name">{{name}}</span>
+        {{#if gm}}<i class="fa-solid fa-user-secret smp-layer-gm" data-tooltip="{{../text.gm}}" inert></i>{{/if}}
+        <span class="smp-count">{{count}}</span>
+      </button>
+      <button type="button" class="smp-layer-solo" data-action="solo" data-id="{{id}}" data-tooltip="{{../text.solo}}"
+        aria-label="{{../text.solo}}"><i class="fa-solid fa-crosshairs" inert></i></button>
+    </li>
+    {{/each}}
+  </ol>
+  <footer class="smp-layer-foot">
+    <button type="button" data-action="all">{{text.all}}</button>
+    <button type="button" data-action="none">{{text.none}}</button>
+    {{#if named}}
+    <button type="button" data-action="reset" data-tooltip="{{text.resetHint}}" aria-label="{{text.resetHint}}"><i
+      class="fa-solid fa-rotate-left" inert></i></button>
+    {{/if}}
+    {{#if isGM}}
+    <button type="button" class="smp-primary" data-action="share" data-tooltip="{{text.shareHint}}"
+      aria-label="{{text.shareHint}}"><i class="fa-solid fa-users" inert></i> {{text.share}}</button>
+    {{/if}}
+  </footer>
+  {{/if}}
+</div>

@@ -7,7 +7,8 @@
 import {DEFAULT_NOTE_ICON, flagsOf, isV14, onOtherLevel, t} from "./config.mjs";
 import {cleanQuest, isHiddenPin, undiscoveredFor} from "./discover-logic.mjs";
 import {cleanNumber, constantScale, hiddenByZoom, hiddenPrivatePin, numberFromName, resolveStyle} from "./pin-logic.mjs";
-import {categoryById, hiddenCategories, localFound, privatePins, worldStyle} from "./state.mjs";
+import {categoryById, localFound, privatePins, worldStyle} from "./state.mjs";
+import {categoryOff} from "./visibility.mjs";
 
 /** What the module added to each note and what it last decided. */
 const states = new WeakMap();
@@ -38,7 +39,7 @@ export function describePin(note) {
   const category = categoryById(flags.category);
   const style = resolveStyle(worldStyle(), flags, category);
   const privateHidden = hiddenPrivatePin(flags, game.user.id, game.user.isGM);
-  const categoryHidden = !!flags.category && hiddenCategories().has(flags.category);
+  const categoryHidden = categoryOff(flags);
   let label = doc.label;
   let number = cleanNumber(flags.number);
   let local = null;

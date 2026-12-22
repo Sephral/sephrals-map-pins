@@ -11,7 +11,7 @@
 
 import {MODULE_ID, TEMPLATES, addSettingsGear, applyRemovals, esc, flagsOf, isV14, onOtherLevel, setting, t}
   from "./config.mjs";
-import {AREA_KEYS, areaAt, areaFlags, areaName, areaPolygon, areaStyle, boundsOf, isArea, labelFontSize,
+import {AREA_KEYS, areaAt, areaFlags, areaName, areaPolygon, areaStyle, boundsOf, isArea, labelFontSize, labelPoint,
   newlyExploredAreas, samplePoints} from "./area-logic.mjs";
 import {EVERYBODY, foundList, isDiscovered, isHiddenPin, revealResult, undiscoveredFor} from "./discover-logic.mjs";
 import {askReveal} from "./discover.mjs";
@@ -126,6 +126,8 @@ export function applyAreaState(drawing) {
     if ( shape ) shape.visible = false;
     return;
   }
+  const at = labelPoint(flags.labelAt, doc.shape.width, doc.shape.height);
+  if ( at && drawing.text ) drawing.text.position.set(at.x, at.y);
   // Found, but Foundry hides the drawing from players: show it
   if ( !game.user.isGM && doc.hidden && !onOtherLevel(doc) ) {
     drawing.visible = true;
@@ -409,6 +411,12 @@ function clearHover() {
  * @param {FederatedPointerEvent} event
  */
 function onStageMove(event) {
+  // PIXI follows the pointer over the whole page: over a window or the sidebar no area is under it
+  const target = event.nativeEvent?.target;
+  if ( target && (target !== canvas.app?.view) ) {
+    if ( hoverEvent || hoverArea ) onStageLeave();
+    return;
+  }
   hoverEvent = {x: event.global.x, y: event.global.y, buttons: event.buttons};
   if ( hoverFrame ) return;
   hoverFrame = requestAnimationFrame(() => {

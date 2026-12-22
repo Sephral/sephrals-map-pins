@@ -88,6 +88,9 @@ export function registerSettings(handlers) {
     onChange: value => handlers.party?.(value)});
   game.settings.register(MODULE_ID, "hiddenCategories", {scope: "client", config: false, type: Array, default: [],
     onChange: value => handlers.categories?.(value)});
+  // Per scene: the layers this user switched off and whether the user closed the layers window ({off, closed})
+  game.settings.register(MODULE_ID, "layerState", {scope: "client", config: false, type: Object, default: {},
+    onChange: value => handlers.layers?.(value)});
   game.settings.register(MODULE_ID, "privatePins", {scope: "client", config: false, type: Object, default: {},
     onChange: value => handlers.privatePins?.(value)});
   // What this player knows of the pins that are told bit by bit: {"<world>:<user>": {"<pin id>": {known, seen}}}

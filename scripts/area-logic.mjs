@@ -7,13 +7,29 @@
 import {blockedList, isDiscovered, isHiddenPin} from "./discover-logic.mjs";
 
 /** The flag keys of an area (flags.sephrals-map-pins on the drawing). `area` marks the drawing as an area. */
-export const AREA_KEYS = ["area", "category", "entry", "page", "previewText", "hidden", "found", "blocked"];
+export const AREA_KEYS = ["area", "category", "entry", "page", "previewText", "hidden", "found", "blocked", "layer", "labelAt"];
 
 /** The most characters of an area's own preview text. */
 export const AREA_LIMITS = {previewText: 600};
 
 /** The points of a round shape. */
 const ELLIPSE_STEPS = 32;
+
+/**
+ * Where the label of an area sits in the drawing's own pixels, when the flag `labelAt` names a point: [x, y] inside
+ * the shape's box. Foundry puts the label in the middle of the box, which can be outside a bent realm.
+ * @param {*} at        The flag
+ * @param {number} width
+ * @param {number} height
+ * @returns {{x: number, y: number}|null}
+ */
+export function labelPoint(at, width, height) {
+  if ( !Array.isArray(at) || (at.length !== 2) ) return null;
+  const [x, y] = at.map(Number);
+  if ( !Number.isFinite(x) || !Number.isFinite(y) ) return null;
+  if ( (x < 0) || (y < 0) || (x > width) || (y > height) ) return null;
+  return {x, y};
+}
 
 /**
  * Is a drawing an area?
