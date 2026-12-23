@@ -6,7 +6,7 @@
  */
 
 import {MODULE_ID, TEMPLATES, addSettingsGear, isShown, setting, t} from "./config.mjs";
-import {cleanStops, dashSegments, routeStats, roundDistance, splitTime, visiblePrefix, cleanPace, positive}
+import {cleanStops, dashSegments, lineScale, scaleOutdated, routeStats, roundDistance, splitTime, visiblePrefix, cleanPace, positive}
   from "./route-logic.mjs";
 import {keyPins} from "./key-logic.mjs";
 import {describePin} from "./note-style.mjs";
@@ -21,6 +21,9 @@ const COLORS = {main: 0xe8b22a, shared: 0x3fa7d6};
 
 /** What the drawing added to the canvas. */
 let layer = null;
+
+/** The factor of the zoom the route is drawn for. */
+let drawnScale = 1;
 
 /** Is the window waiting for clicks on pins? */
 let picking = false;
@@ -259,20 +262,24 @@ export function drawRoute() {
   layer.eventMode = "none";
   canvas.interface.addChild(layer);
   const units = canvas.scene.grid?.units ?? "";
+  const k = drawnScale = lineScale(canvas.stage.scale.x);
   for ( const block of list ) {
     const points = block.docs.map(d => ({x: d.x, y: d.y}));
+    const dashes = dashSegments(points, 28 * k, 18 * k);
     const line = new PIXI.Graphics();
-    line.lineStyle({width: 7, color: 0x000000, alpha: 0.45});
-    for ( const [a, b, c, d] of dashSegments(points, 28, 18) ) line.moveTo(a, b).lineTo(c, d);
-    line.lineStyle({width: 4, color: block.color, alpha: 1});
-    for ( const [a, b, c, d] of dashSegments(points, 28, 18) ) line.moveTo(a, b).lineTo(c, d);
+    line.lineStyle({width: 7 * k, color: 0x000000, alpha: 0.45});
+    for ( const [a, b, c, d] of dashes ) line.moveTo(a, b).lineTo(c, d);
+    line.lineStyle({width: 4 * k, color: block.color, alpha: 1});
+    for ( const [a, b, c, d] of dashes ) line.moveTo(a, b).lineTo(c, d);
     layer.addChild(line);
     const stats = measure(block.docs);
     block.docs.forEach((doc, index) => {
+      // Beside the pin: its label is below, the number and marks are at the upper corners
+      const dotX = doc.x - ((doc.iconSize / 2) * (canvas.notes.get(doc.id)?.scale.x ?? 1)) - (16 * k);
       const dot = new PIXI.Graphics();
       dot.beginFill(block.color, 1);
-      dot.lineStyle({width: 2, color: 0x000000, alpha: 0.7});
-      dot.drawCircle(doc.x, doc.y + (doc.iconSize / 2) + 20, 14);
+      dot.lineStyle({width: 2 * k, color: 0x000000, alpha: 0.7});
+      dot.drawCircle(dotX, doc.y, 14 * k);
       dot.endFill();
       layer.addChild(dot);
       const style = CONFIG.canvasTextStyle.clone();
@@ -283,7 +290,8 @@ export function drawRoute() {
       style.strokeThickness = 0;
       const text = new foundry.canvas.containers.PreciseText(String(index + 1), style);
       text.anchor.set(0.5, 0.5);
-      text.position.set(doc.x, doc.y + (doc.iconSize / 2) + 20);
+      text.scale.set(k);
+      text.position.set(dotX, doc.y);
       layer.addChild(text);
       if ( !index ) return;
       const from = points[index - 1];
@@ -291,10 +299,21 @@ export function drawRoute() {
         Object.assign(CONFIG.canvasTextStyle.clone(), {fontSize: 26, fill: 0xFFFFFF, stroke: 0x000000,
           strokeThickness: 5}));
       label.anchor.set(0.5, 0.5);
+      label.scale.set(k);
       label.position.set((from.x + doc.x) / 2, (from.y + doc.y) / 2);
+      // From far away a short leg has no room for its length, the window lists it
+      if ( (k > 1) && (Math.hypot(from.x - doc.x, from.y - doc.y) < (label.width + (40 * k))) ) {
+        label.destroy();
+        return;
+      }
       layer.addChild(label);
     });
   }
+}
+
+/** Draw the route again when the zoom changed so much that its lines are too thin or too thick. */
+export function rescaleRoute() {
+  if ( layer && !layer.destroyed && scaleOutdated(drawnScale, lineScale(canvas.stage.scale.x)) ) drawRoute();
 }
 
 /**

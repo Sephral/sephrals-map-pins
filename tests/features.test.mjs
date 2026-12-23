@@ -6,7 +6,7 @@ import {EVERYBODY, blockedList, changeFound, cleanQuest, foundList, isDiscovered
 import {cleanKeyText, compareNumbers, keyPageHtml, keyPins, mergeGenerated, normalizeHtml, planKey}
   from "../scripts/key-logic.mjs";
 import {cleanFlags} from "../scripts/pin-logic.mjs";
-import {MAX_STOPS, cleanPace, cleanStops, dashSegments, roundDistance, routeStats, splitTime, visiblePrefix}
+import {MAX_STOPS, cleanPace, cleanStops, dashSegments, lineScale, scaleOutdated, roundDistance, routeStats, splitTime, visiblePrefix}
   from "../scripts/route-logic.mjs";
 
 /* Discovered pins */
@@ -206,4 +206,15 @@ test("the key update creates, updates, removes and keeps pages", () => {
     [["p1", 0, "<p>one new</p>"], ["p3", 2, null]]);
   assert.deepEqual(plan.remove, ["p9"]);
   assert.deepEqual(plan.kept.sort(), ["p3", "p8"]);
+});
+
+test("lines keep their size on the screen when the map is far away", () => {
+  assert.equal(lineScale(1), 1);
+  assert.equal(lineScale(2), 1);
+  assert.equal(lineScale(0.25), 4);
+  assert.equal(lineScale(0.01), 12);
+  assert.equal(lineScale(0), 1);
+  assert.equal(scaleOutdated(4, 4.2), false);
+  assert.equal(scaleOutdated(4, 5), true);
+  assert.equal(scaleOutdated(4, 3), true);
 });

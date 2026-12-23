@@ -107,6 +107,27 @@ export function splitTime(hours, hoursPerDay = 8) {
 }
 
 /**
+ * How much larger lines, dots and texts are drawn on a map seen from far away, so they stay readable on the screen.
+ * @param {number} zoom       The zoom of the canvas (the scale of the stage)
+ * @param {number} [max=12]   The largest factor
+ * @returns {number} 1 at 100 % and closer
+ */
+export function lineScale(zoom, max = 12) {
+  if ( !(zoom > 0) ) return 1;
+  return Math.min(Math.max(1 / zoom, 1), max);
+}
+
+/**
+ * Did the zoom change enough to draw the lines again?
+ * @param {number} drawn    The factor of the current drawing
+ * @param {number} wanted   The factor for the zoom now
+ * @returns {boolean}
+ */
+export function scaleOutdated(drawn, wanted) {
+  return Math.abs((wanted / drawn) - 1) > 0.12;
+}
+
+/**
  * The pieces of a dashed line along points, as [x1, y1, x2, y2].
  * @param {{x: number, y: number}[]} points
  * @param {number} [dash=24]

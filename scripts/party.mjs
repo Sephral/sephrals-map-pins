@@ -17,7 +17,7 @@
 import {MODULE_ID, flagsOf, setting, t} from "./config.mjs";
 import {addToTrail, buildLinks, cleanTrail, formatWorldTime, groupByDate, locateOnMap, pickPartyScene, pinChain, trailStops}
   from "./party-logic.mjs";
-import {dashSegments} from "./route-logic.mjs";
+import {dashSegments, lineScale, scaleOutdated} from "./route-logic.mjs";
 import {focusPin} from "./list-app.mjs";
 import {mayViewScene} from "./open-pin.mjs";
 import {pinVisible, categoryOff} from "./visibility.mjs";
@@ -39,6 +39,9 @@ let ticking = false;
 
 /** What the trail drew on the canvas. */
 let trailLayer = null;
+
+/** The factor of the zoom the trail is drawn for. */
+let trailScale = 1;
 
 /** The place the GM's next check found, waiting to be seen twice in a row. */
 let candidate = {key: "", count: 0};
@@ -424,21 +427,23 @@ export function drawTrail() {
   layer.eventMode = "none";
   canvas.interface.addChild(layer);
   trailLayer = layer;
+  const k = trailScale = lineScale(canvas.stage.scale.x);
   const points = stops.map(s => ({x: s.x, y: s.y}));
   if ( points.length > 1 ) {
+    const dashes = dashSegments(points, 10 * k, 16 * k);
     const line = new PIXI.Graphics();
-    line.lineStyle({width: 7, color: 0x000000, alpha: 0.35});
-    for ( const [a, b, c, d] of dashSegments(points, 10, 16) ) line.moveTo(a, b).lineTo(c, d);
-    line.lineStyle({width: 4, color: 0xffcf40, alpha: 0.95});
-    for ( const [a, b, c, d] of dashSegments(points, 10, 16) ) line.moveTo(a, b).lineTo(c, d);
+    line.lineStyle({width: 7 * k, color: 0x000000, alpha: 0.35});
+    for ( const [a, b, c, d] of dashes ) line.moveTo(a, b).lineTo(c, d);
+    line.lineStyle({width: 4 * k, color: 0xffcf40, alpha: 0.95});
+    for ( const [a, b, c, d] of dashes ) line.moveTo(a, b).lineTo(c, d);
     layer.addChild(line);
   }
   let lastLabel = null;
   stops.forEach((stop, index) => {
     const dot = new PIXI.Graphics();
     dot.beginFill(0xffcf40, 1);
-    dot.lineStyle({width: 2, color: 0x2b1d0e, alpha: 0.9});
-    dot.drawCircle(stop.x, stop.y, 9);
+    dot.lineStyle({width: 2 * k, color: 0x2b1d0e, alpha: 0.9});
+    dot.drawCircle(stop.x, stop.y, 9 * k);
     dot.endFill();
     layer.addChild(dot);
     const note = canvas.scene.notes.get(stop.id);
@@ -456,9 +461,16 @@ export function drawTrail() {
     const text = new foundry.canvas.containers.PreciseText(label, style);
     text.anchor.set(0.5, 0);
     // Under the pin, a row lower than the route's dot
-    text.position.set(stop.x, stop.y + ((note?.iconSize ?? 40) / 2) + 44 + ((index % 2) * 22));
+    text.scale.set(k);
+    const half = ((note?.iconSize ?? 40) / 2) * (canvas.notes.get(stop.id)?.scale.y ?? 1);
+    text.position.set(stop.x, stop.y + half + ((44 + ((index % 2) * 22)) * k));
     layer.addChild(text);
   });
+}
+
+/** Draw the trail again when the zoom changed so much that its lines are too thin or too thick. */
+export function rescaleTrail() {
+  if ( trailLayer && !trailLayer.destroyed && scaleOutdated(trailScale, lineScale(canvas.stage.scale.x)) ) drawTrail();
 }
 
 /* -------------------------------------------- */

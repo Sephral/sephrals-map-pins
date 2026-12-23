@@ -16,12 +16,12 @@ import {keyDialog, makeKey} from "./map-key.mjs";
 import {applyAreaState, areasOf, checkAreaDiscovery, describeArea, askRevealArea, cancelArea, cleanAreaChanges, newArea, onAreaChanged, onAreaDeleted,
   onCreateArea, onPreCreateDrawing, refreshAreaHover, onRenderDrawingConfig, restyleAreas, revealArea, setAreaHidden, startAreas, stopAreas,
   syncAreaColors} from "./areas.mjs";
-import {clearParty, markNote, partyScene, partyState, refreshParty, setParty, startParty, trailList, updateParty,
+import {clearParty, markNote, partyScene, partyState, refreshParty, rescaleTrail, setParty, startParty, trailList, updateParty,
   whereAreWe} from "./party.mjs";
 import {openWhere, refreshWhere} from "./where-app.mjs";
 import {openLayers, refreshLayers, registerLayerSocket, sceneLayers} from "./layers-app.mjs";
 import {bindMenu} from "./pin-menu.mjs";
-import {addStop, bindRoutePick, canBuildRoute, clearRoute, currentRoutes, drawRoute, openRoute, refreshRoute,
+import {addStop, bindRoutePick, canBuildRoute, clearRoute, currentRoutes, drawRoute, openRoute, refreshRoute, rescaleRoute,
   routeAvailable} from "./route.mjs";
 import {numberDialog, numberPins, onPreCreateNote} from "./numbering.mjs";
 import {onActivateNote, openPin} from "./open-pin.mjs";
@@ -117,9 +117,16 @@ Hooks.once("init", () => {
   Hooks.on("drawDrawing", applyAreaState);
   Hooks.on("refreshDrawing", applyAreaState);
   Hooks.on("hoverNote", onHoverNote);
+  // Waits until the zoom rests: a wheel sends many events and each drawing is new
+  const rescaleLines = foundry.utils.debounce(() => {
+    if ( !canvas.ready ) return;
+    rescaleRoute();
+    rescaleTrail();
+  }, 100);
   Hooks.on("canvasPan", () => {
     notePan();
     scheduleZoomUpdate();
+    rescaleLines();
     followPin();
     refreshAreaHover();
   });
