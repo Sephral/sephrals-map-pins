@@ -493,6 +493,7 @@
       "trailTitle": "Wo die Gruppe war",
       "trailEmpty": "Noch keine Orte.",
       "dayAt": "Tag {day}, {clock}",
+      "dateAt": "{day}. {month} {year}, {clock}",
       "zoomIn": "Vergrößern",
       "zoomOut": "Verkleinern",
       "center": "Auf diesen Ort zentrieren",

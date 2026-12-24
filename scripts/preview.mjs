@@ -464,7 +464,7 @@ export function onHoverNote(note, hovered) {
       timer = setTimeout(wait, DELAY / 2);
       return;
     }
-    if ( !note.destroyed ) showPreview(note);
+    if ( !note.destroyed && !document.querySelector(".smp-menu") ) showPreview(note);
   };
   timer = setTimeout(wait, DELAY);
 }

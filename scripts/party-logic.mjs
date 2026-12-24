@@ -198,6 +198,28 @@ export function groupByDate(entries) {
 }
 
 /**
+ * The parts of a date in the world's own calendar, with the name of the month. Null for Foundry's own calendar, whose
+ * plain date reads well, and for a calendar that cannot tell.
+ * @param {object} calendar        game.time.calendar
+ * @param {number} seconds
+ * @param {string} [plainName]     The name of Foundry's own calendar
+ * @returns {{day: number, month: string, year: number, clock: string}|null}
+ */
+export function calendarDate(calendar, seconds, plainName = "") {
+  if ( (typeof calendar?.timeToComponents !== "function") || (plainName && (calendar.name === plainName)) ) return null;
+  try {
+    const c = calendar.timeToComponents(Number(seconds) || 0);
+    const month = calendar.months?.values?.[c.month]?.name;
+    const year = c.year + (Number(calendar.years?.yearZero) || 0);
+    if ( !month || !Number.isFinite(year) || !Number.isFinite(c.dayOfMonth) ) return null;
+    const two = n => String(Number(n) || 0).padStart(2, "0");
+    return {day: c.dayOfMonth + 1, month, year, clock: `${two(c.hour)}:${two(c.minute)}`};
+  } catch(err) {
+    return null;
+  }
+}
+
+/**
  * A world time as a date. A calendar's own formatter is used when there is one, else the day counted from time zero.
  * The plain timestamp of a world that never set a calendar year (it starts with year 0) reads badly, so it becomes a
  * counted day with the time of day.

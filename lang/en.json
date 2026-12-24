@@ -493,6 +493,7 @@
       "trailTitle": "Where the party has been",
       "trailEmpty": "No places yet.",
       "dayAt": "Day {day}, {clock}",
+      "dateAt": "{day} {month} {year}, {clock}",
       "zoomIn": "Zoom in",
       "zoomOut": "Zoom out",
       "center": "Center on this place",

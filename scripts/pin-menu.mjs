@@ -8,6 +8,7 @@ import {MODULE_ID, flagsOf, setting, t} from "./config.mjs";
 import {QUEST_STATES, cleanQuest, isHiddenPin} from "./discover-logic.mjs";
 import {askReveal, revealPin, setHidden, setQuest} from "./discover.mjs";
 import {describePin} from "./note-style.mjs";
+import {hidePreview} from "./preview.mjs";
 import {cleanRumorMode} from "./rumor-logic.mjs";
 import {askParts, partsOf, possibleMode, revealNext, startRumors, stopRumors} from "./rumors.mjs";
 import {addStop, canBuildRoute, inRoute} from "./route.mjs";
@@ -137,6 +138,8 @@ export function openMenu(doc, at) {
   closeMenu();
   const entries = menuEntries(doc);
   if ( !entries.length ) return null;
+  // The card would lie under the menu
+  hidePreview();
   menu = buildMenu(describePin({document: doc}).label, entries, closeMenu);
   menu.style.visibility = "hidden";
   document.body.append(menu);

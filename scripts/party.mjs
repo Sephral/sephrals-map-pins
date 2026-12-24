@@ -15,7 +15,7 @@
  */
 
 import {MODULE_ID, flagsOf, setting, t} from "./config.mjs";
-import {addToTrail, buildLinks, cleanTrail, formatWorldTime, groupByDate, locateOnMap, pickPartyScene, pinChain, trailStops}
+import {addToTrail, buildLinks, calendarDate, cleanTrail, formatWorldTime, groupByDate, locateOnMap, pickPartyScene, pinChain, trailStops}
   from "./party-logic.mjs";
 import {dashSegments, lineScale, scaleOutdated} from "./route-logic.mjs";
 import {focusPin} from "./list-app.mjs";
@@ -130,6 +130,9 @@ export function parentPins(sceneId) {
   return result.sort((a, b) => a.scene.name.localeCompare(b.scene.name, game.i18n.lang));
 }
 
+/** What Foundry's own formatter writes */
+const PLAIN_DATE = /^\d{4,}-\d{2}-\d{2} \d{2}:\d{2}$/;
+
 /**
  * A world time as a date, with the calendar of the world when it has one.
  * @param {number} seconds
@@ -137,8 +140,12 @@ export function parentPins(sceneId) {
  */
 export function timeLabel(seconds) {
   const calendar = game.time?.calendar;
-  return formatWorldTime(seconds, (typeof calendar?.format === "function") ? time => calendar.format(time, "timestamp") : null,
+  const label = formatWorldTime(seconds, (typeof calendar?.format === "function") ? time => calendar.format(time, "timestamp") : null,
     (day, clock) => game.i18n.format("SMP.Where.dayAt", {day, clock}));
+  // A calendar with a format of its own keeps it, the plain date of any other gets the names of its months
+  if ( !PLAIN_DATE.test(label) ) return label;
+  const date = calendarDate(calendar, seconds, foundry.data.SIMPLIFIED_GREGORIAN_CALENDAR_CONFIG?.name);
+  return date ? game.i18n.format("SMP.Where.dateAt", {...date, month: game.i18n.localize(date.month)}) : label;
 }
 
 /**

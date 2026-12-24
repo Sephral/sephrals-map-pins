@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {test} from "node:test";
 import {AREA_KEYS, areaAt, areaFlags, areaName, areaPolygon, areaStyle, boundsOf, isArea, labelFontSize,
   newlyExploredAreas, pointInPolygon, polygonArea, samplePoints} from "../scripts/area-logic.mjs";
-import {TRAIL_MAX, addToTrail, buildLinks, cleanTrail, formatWorldTime, linksTo, locateOnMap, pickPartyScene, pinChain,
+import {TRAIL_MAX, addToTrail, buildLinks, calendarDate, cleanTrail, formatWorldTime, linksTo, locateOnMap, pickPartyScene, pinChain,
   trailStops} from "../scripts/party-logic.mjs";
 
 /* Where the party is */
@@ -107,6 +107,16 @@ test("a world time shows as a date, with a fallback", () => {
   const label = (day, clock) => `Day ${day}, ${clock}`;
   assert.equal(formatWorldTime(86400 * 2 + 900, () => "0000-01-03 00:15:00", label), "Day 3, 00:15");
   assert.equal(formatWorldTime(0, () => "1492-05-01 08:30:00", label), "1492-05-01 08:30");
+});
+
+test("a calendar of the world names its month", () => {
+  const calendar = {name: "DSA.calendar", years: {yearZero: 1000}, months: {values: [{name: "Praios"}, {name: "Rondra"}]},
+    timeToComponents: () => ({year: 35, month: 1, dayOfMonth: 9, hour: 7, minute: 5, second: 0})};
+  assert.deepEqual(calendarDate(calendar, 0, "Plain"), {day: 10, month: "Rondra", year: 1035, clock: "07:05"});
+  assert.equal(calendarDate(calendar, 0, "DSA.calendar"), null);
+  assert.equal(calendarDate({}, 0), null);
+  assert.equal(calendarDate({...calendar, timeToComponents: () => ({year: 1, month: 7, dayOfMonth: 1})}, 0), null);
+  assert.equal(calendarDate({...calendar, timeToComponents: () => { throw new Error("broken"); }}, 0), null);
 });
 
 /* Areas */
