@@ -2,6 +2,7 @@ import {MODULE_ID, TESTED_VERSIONS, setting} from "./config.mjs";
 import {registerDebug} from "./debug.mjs";
 import {saveDebugFile} from "./debug-file.mjs";
 import {registerHubModule} from "./hub.mjs";
+import {registerTools} from "./menu.mjs";
 import {applyModuleLanguage} from "./language.mjs";
 import {openCategories} from "./categories-app.mjs";
 import {focusPin, openList, refreshList} from "./list-app.mjs";
@@ -61,6 +62,11 @@ function restyle() {
 
 Hooks.once("init", () => {
   registerHubModule({moduleId: MODULE_ID, tested: TESTED_VERSIONS});
+  // Both stay in the notes controls too
+  registerTools(MODULE_ID, {tools: [
+    {control: `notes.${TOOLS.list}`, category: "scene", order: 40},
+    {control: `notes.${TOOLS.where}`, category: "scene", order: 50}
+  ]});
   registerTips(MODULE_ID, [
     {key: "pinsNumbered", text: "SMP.Tips.numbers", player: false, highlight: "[data-action='numbers']"},
     {key: "categoryCreated", text: "SMP.Tips.categories", player: false, highlight: "[data-action='categories']"},
