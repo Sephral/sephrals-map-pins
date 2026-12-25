@@ -227,6 +227,26 @@ let redrawTimer = 0;
 /** Did the layers window open by itself for the scene (not by a click)? */
 let autoOpened = false;
 
+/** Does the window wait until First Table is done with a new player? */
+let waiting = false;
+
+/**
+ * A new player who is greeted by First Table gets one thing at a time: the layers open once its card is gone.
+ * @returns {boolean}   Whether the window has to wait
+ */
+function guided() {
+  const tour = game.modules.get("sephrals-first-table");
+  if ( !tour?.active || !tour.api?.isGuiding?.() ) return false;
+  if ( !waiting ) {
+    waiting = true;
+    Hooks.once("sephrals-first-table.free", () => {
+      waiting = false;
+      sceneLayers();
+    });
+  }
+  return true;
+}
+
 /** Redraw the layers window when it is open. */
 export function refreshLayers() {
   clearTimeout(redrawTimer);
@@ -243,7 +263,7 @@ export function refreshLayers() {
 export function sceneLayers() {
   const scene = canvas?.scene;
   const app = foundry.applications.instances.get(APP_ID);
-  const wanted = !!scene?.getFlag(MODULE_ID, "layersOpen") && !layersClosed(scene.id);
+  const wanted = !!scene?.getFlag(MODULE_ID, "layersOpen") && !layersClosed(scene.id) && !guided();
   if ( wanted ) {
     autoOpened = true;
     const open = app ?? new LayersApp();
